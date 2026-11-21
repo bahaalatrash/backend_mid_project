@@ -18,4 +18,8 @@ class Space extends Model
     {
         return $this->hasOne(Booking::class);
     }
+    // public function Customer()
+    // {
+    //     return $this->belongsToMany(Customer::class);
+    // }
 }

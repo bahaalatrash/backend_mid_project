@@ -3,9 +3,14 @@
 namespace App\Http\Requests;
 
 use App\Enums\BookingStatus;
-use Illuminate\Contracts\Validation\ValidationRule;
+use App\Models\Booking;
+use App\Rules\InActiveCenter;
+use App\Rules\MaintenanceSpace;
+use App\Rules\MaxCapacity;
+use App\Rules\NotPastDate;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class BookingStoreRequest extends FormRequest
 {
@@ -24,16 +29,65 @@ class BookingStoreRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            "customer_id"=>['required','integer','exists:customers,id'],
-            "space_id" => ['required','integer','exists:spaces,id'],
-            "booking_date"=>['required','date'],
-            "start_time"=>['required','timezone'],
-             "end_time"=>['required','timezone'],
-             "people_number"=>['required','integer','min:1'],
-             "total_price"=>['required','numeric'],
-             
 
+        return [
+            "customer_id" => ['required', 'integer', 'exists:customers,id'],
+            "space_id" => [
+                'required',
+                'integer',
+                'exists:spaces,id',
+                new MaintenanceSpace(),
+                new InActiveCenter(),
+            ],
+
+            "booking_date" => [
+                'required',
+                'date',
+                new NotPastDate(),
+            ],
+            "start_time" => ['required', 'date_format:H:i'],
+            "end_time" => ['required', 'date_format:H:i', 'after:start_time'],
+            "people_number" => [
+                'required',
+                'integer',
+                'min:1',
+                new MaxCapacity($this->input('space_id'))
+            ],
         ];
+    }
+
+    public function withValidator(Validator $validator)
+    {
+        $validator->after(function (Validator $validator) {
+            if ($validator->errors()->isNotEmpty()) {
+                return;
+            }
+            if ($this->hasBookingOverlap()) {
+                $validator->errors()->add(
+                    'start_time',
+                    'This space is already booked during the selected time.'
+                );
+            }
+        });
+    }
+
+
+
+
+    protected function hasBookingOverlap():bool
+    {
+
+        $spaceId = $this->input('space_id');
+        $bookingDate = $this->input('booking_date');
+        $startTime = $this->input('start_time');
+        $endTime = $this->input('end_time');
+
+        return Booking::where('space_id',$spaceId)
+        ->where('booking_date',$bookingDate)
+        ->where('start_time','<',$endTime)
+        ->where('end_time','>',$startTime)
+        ->exists();
+
+
     }
 }

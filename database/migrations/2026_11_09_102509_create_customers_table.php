@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
             $table->date('birth_date');
-            $table->string('gender');
+            $table->enum('gender',['male','female']);
             $table->timestamps();
         });
     }

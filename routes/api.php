@@ -1,8 +1,9 @@
 <?php
 
-use App\Http\Controllers\BookingController;
-use App\Http\Controllers\CenterController;
-use App\Http\Controllers\SpaceController;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BookingController;
+use App\Http\Controllers\Api\CenterController;
+use App\Http\Controllers\Api\SpaceController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -10,21 +11,29 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
 
-Route::prefix('centers')->controller(CenterController::class)->group(function () {
-Route::get('/','index');
-Route::get('/{id}','show');
-});
+Route::middleware(['auth:sanctum', 'verified', ''])->group(function () {
 
-Route::prefix('spaces')->controller(SpaceController::class)->group(function () {
-Route::get('/{center_id}','index');
-Route::get('/{id}','show');
-});
 
-Route::prefix('bookings')->controller(BookingController::class)->group(function () {
-Route::post('/','store');
-Route::get('/{customer_id}','indexByCustomer');
-Route::get('/{id}','show');
-Route::delete('/{id}','destroy');
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/myprofile', [AuthController::class, 'myprofile']);
 
+    Route::prefix('centers')->controller(CenterController::class)->group(function () {
+        Route::get('/', 'index');
+        Route::get('/{center}', 'show');
+    });
+
+    Route::prefix('spaces')->controller(SpaceController::class)->group(function () {
+        Route::get('/{center}/center', 'index');
+        Route::get('/{space}', 'show');
+    });
+
+    Route::prefix('bookings')->controller(BookingController::class)->group(function () {
+        Route::post('/', 'store');
+        Route::get('/{customer}/customer', 'customerBookings');
+        Route::get('/{booking}/show', 'show');
+        Route::put('/{booking}/cancel', 'cancel');
+    });
 });

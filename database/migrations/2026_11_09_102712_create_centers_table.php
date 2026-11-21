@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('latitude');
             $table->string('longitude');
             $table->string('contact_number');
-            $table->string('status');
+            $table->enum('status',['active','inactive']);
             $table->timestamps();
         });
     }

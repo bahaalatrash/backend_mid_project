@@ -26,7 +26,7 @@ class CenterStoreRequest extends FormRequest
     {
         return [
             'name'=>['required','string','max:255'],
-            'decription'=>['required','string'],
+            'description'=>['required','string'],
             'address'=>['required','string'],
             'city'=>['required','string'],
             'country'=>['required','string'],

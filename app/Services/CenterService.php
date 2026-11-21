@@ -19,16 +19,19 @@ class CenterService
     {
         return Center::all();
     }
-
+  public function ActiveCenters()
+    {
+        return Center::where('status', 'active')->get();
+    }
 
     public function store(CenterStoreRequest $request)
     {
         return Center::query()->create($request->validated());
     }
 
-    public function update(CenterUpdateRequest $request)
+    public function update(int $id, CenterUpdateRequest $request)
     {
-        return Center::query()->update($request->validated());
+        return Center::query()->where('id', $id)->update($request->validated());
     }
 
     public function destroy(int $id)
@@ -36,6 +39,10 @@ class CenterService
         Center::find($id)->delete();
     }
     public function show(int $id)
+    {
+        return Center::query()->where('id', $id)->with('spaces')->first();
+    }
+    public function find(int $id)
     {
         return Center::find($id);
     }

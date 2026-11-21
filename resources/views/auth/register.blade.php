@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+    <form class="mb-3" method="POST" action="{{ route('register') }}">
         @csrf
 
         <!-- Name -->
@@ -15,6 +15,27 @@
             <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
+
+     <!-- User Number -->
+        <div class="mt-4">
+            <x-input-label for="phone_number" :value="__('User Number')" />
+            <x-text-input id="phone_number" class="block mt-1 w-full" type="text" name="phone_number" :value="old('phone_number')" required autocomplete="username" />
+            <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
+        </div>
+ <!-- User Address -->
+        <div class="mt-4">
+            <x-input-label for="address" :value="__('User Address')" />
+            <x-text-input id="address" class="block mt-1 w-full" type="text" name="address" :value="old('address')" required autocomplete="username" />
+            <x-input-error :messages="$errors->get('address')" class="mt-2" />
+        </div>
+
+         <!-- Job Title -->
+        <div class="mt-4">
+            <x-input-label for="job_title" :value="__('Job Title')" />
+            <x-text-input id="job_title" class="block mt-1 w-full" type="text" name="job_title" :value="old('job_title')" required autocomplete="username" />
+            <x-input-error :messages="$errors->get('job_title')" class="mt-2" />
+        </div>
+
 
         <!-- Password -->
         <div class="mt-4">

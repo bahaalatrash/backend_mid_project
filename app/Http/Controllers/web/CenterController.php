@@ -12,26 +12,45 @@ class CenterController extends Controller
 {
     public function __construct(protected CenterService $centerService) {}
 
+    public function index()
+    {
+        $centers =  $this->centerService->index();
+        return view('centers.index', compact('centers'));
+    }
+    public function create()
+    {
+        return view('centers.create');
+    }
 
     public function store(CenterStoreRequest $request)
     {
         $this->centerService->store($request);
+        return redirect()->route('centers.index');
     }
-       public function update(CenterUpdateRequest $request)
+    public function edit(int $id)
     {
-        $this->centerService->update($request);
+        $center = $this->centerService->find($id);
+        return view('centers.edit', compact('center'));
     }
-   public function destroy(int $id)
+
+
+
+    public function update(int $id, CenterUpdateRequest $request)
+    {
+        $this->centerService->update($id, $request);
+        return redirect()->route('centers.index');
+    }
+    public function destroy(int $id)
     {
         $this->centerService->destroy($id);
-    }
-    public function index (){
-       $centers =  $this->centerService->index();
+        return redirect()->route('centers.index');
     }
 
-    public function show(int $id){
+
+    public function show(int $id)
+    {
         $center = $this->centerService->show($id);
+        return view('centers.show', compact('center'));
     }
-
 
 }

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->string('phone_number')->nullable();
             $table->string('address')->nullable();
-            $table->string('type')->default('customer');
+            $table->enum('type',['superadmin','employee','customer']);
             $table->rememberToken();
             $table->timestamps();
         });

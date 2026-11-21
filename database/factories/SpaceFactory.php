@@ -25,7 +25,7 @@ class SpaceFactory extends Factory
             "center_id"=>Center::inRandomOrder()->first()->id,
             "maximum_capacity"=>fake()->numberBetween(10, 100),
             "hourly_price"=>fake()->randomFloat(2, 10, 100),
-            "status"=>fake()->randomElement(['available', 'mantenance']),
+            "status"=>fake()->randomElement(['available', 'Maintenance']),
         ];
     }
 }

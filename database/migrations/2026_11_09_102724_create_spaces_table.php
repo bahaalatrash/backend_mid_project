@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignId('center_id')->constrained()->cascadeOnDelete();
             $table->integer('maximum_capacity');
             $table->float('hourly_price');
-            $table->string('status');
+            $table->enum('status',['available','maintenance']);
             $table->timestamps();
         });
     }

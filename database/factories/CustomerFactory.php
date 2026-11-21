@@ -19,10 +19,12 @@ class CustomerFactory extends Factory
     public function definition(): array
     {
         return [
-            "user_id"=>User::factory(),
-            "birth_date"=>fake()->date(),
-            "gender"=>fake()->randomElement(['male', 'female']),
-          
+            "user_id" => User::factory()->state([
+                'type' => 'customer'
+            ]),
+            "birth_date" => fake()->date(),
+            "gender" => fake()->randomElement(['male', 'female']),
+
         ];
     }
 }
