@@ -22,7 +22,7 @@ class UserController extends Controller
 
     public function index()
     {
-        $users =  User::all();
+        $users =  User::latest()->paginate(10);
         return view('users.index', compact('users'));
     }
 
@@ -41,6 +41,11 @@ class UserController extends Controller
 
         $type = $user->type;
 
+        if ($user->type === 'superadmin') {
+            return redirect()->route('users.index')->with('error', 'You cannot edit a superadmin user!');
+        }
+
+
         if ($type === 'customer') {
             $customer = $this->customerService->find($user->customer->id);
             return view('customers.edit', compact('customer'));
@@ -51,17 +56,15 @@ class UserController extends Controller
         }
     }
 
-    public function destroy(int $id)
+    public function destroy(User $user)
     {
-        $user = User::find($id);
+
         /////////////addd alert
         if ($user->type === 'superadmin') {
             return redirect()->route('users.index')->with('error', 'You cannot delete a superadmin user!');
         }
 
-
-
-        User::query()->where('id', $id)->delete();
+        $user->delete();
         return redirect()->route('users.index');
     }
 }

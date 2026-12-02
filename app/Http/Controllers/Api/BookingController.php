@@ -22,14 +22,14 @@ class BookingController extends Controller
     }
 
 
-    public function customerBookings(int $customerId)
+    public function customerBookings()
     {
-        return $this->bookingService->customerBookings($customerId);
+        return $this->bookingService->customerBookings();
     }
 
-    public function show(int $id)
+    public function show(Booking  $booking)
     {
-        return $this->bookingService->show($id);
+        return $this->bookingService->show($booking);
     }
 
     // public function cancel(int $id)
@@ -43,11 +43,14 @@ class BookingController extends Controller
 
 
 
- public function cancel (Booking $booking ,BookingUpdateStatusRequest $request){
+    public function cancel(Booking $booking, BookingUpdateStatusRequest $request)
+    {
 
-   $this->bookingService->updateStatus($booking ,$request);
-     return $this->successResponse(null, "Booking cancelled successfully", 200);
+        if (auth()->user()->customer->id === $booking->customer_id) {
+            $this->bookingService->updateStatus($booking, $request);
+            return $this->successResponse(null, "Booking cancelled successfully", 200);
+        }
 
-  }
-
+        return $this->errorResponse('not allowed', 403);
+    }
 }

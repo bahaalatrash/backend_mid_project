@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\Gender;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class EmployeeUpdateRequest extends FormRequest
 {
@@ -22,10 +24,29 @@ class EmployeeUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
+
+        $employee = $this->route('employee');
+        $userId = $employee?->user_id;
+
+
         return [
-            "user_id" => ['nullable', 'integer', 'exists:users,id'],
+
+
+
+            'name' => ['nullable', 'string', 'max:255'],
+            'email' => [
+                'nullable',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($userId)
+            ],
+            'phone_number' => ['nullable', 'string'],
+            'address' => ['nullable', 'string'],
             "job_title" => ['nullable', 'string', 'max:255'],
             "hire_date" => ['nullable', 'date'],
+
+
         ];
     }
 }

@@ -18,8 +18,11 @@ class Customer extends Model
     {
         return $this->belongsTo(User::class);
     }
-    // public function spaces()
-    // {
-    //     return $this->belongsToMany(Space::class);
-    // }
+
+
+    public function spaces()
+    {
+        return $this->belongsToMany(Space::class,'bookings')
+        ->withPivot(['booking_date']);
+    }
 }

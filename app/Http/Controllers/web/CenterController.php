@@ -5,11 +5,14 @@ namespace App\Http\Controllers\web;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CenterStoreRequest;
 use App\Http\Requests\CenterUpdateRequest;
+use App\Models\Center;
 use App\Services\CenterService;
 use Illuminate\Http\Request;
 
 class CenterController extends Controller
 {
+
+    ///done
     public function __construct(protected CenterService $centerService) {}
 
     public function index()
@@ -27,30 +30,32 @@ class CenterController extends Controller
         $this->centerService->store($request);
         return redirect()->route('centers.index');
     }
-    public function edit(int $id)
+
+
+    public function edit(Center $center)
     {
-        $center = $this->centerService->find($id);
+
         return view('centers.edit', compact('center'));
     }
 
 
 
-    public function update(int $id, CenterUpdateRequest $request)
+    public function update(Center $center, CenterUpdateRequest $request)
     {
-        $this->centerService->update($id, $request);
+        $this->centerService->update($center, $request);
         return redirect()->route('centers.index');
     }
-    public function destroy(int $id)
+
+    public function destroy(Center $center)
     {
-        $this->centerService->destroy($id);
+        $this->centerService->destroy($center);
         return redirect()->route('centers.index');
     }
 
 
-    public function show(int $id)
+    public function show(Center $center)
     {
-        $center = $this->centerService->show($id);
+        $center = $this->centerService->show($center);
         return view('centers.show', compact('center'));
     }
-
 }

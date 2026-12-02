@@ -19,7 +19,7 @@ abstract class Controller
         return response()->json([
 
             'message' => $message,
-        ], $statusCode);
+        ], $statusCode);    
     }
 
     public function error($message){

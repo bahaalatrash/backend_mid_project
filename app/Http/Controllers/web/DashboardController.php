@@ -22,7 +22,7 @@ class DashboardController extends Controller
         'customers' => Customer::count(),
         'pending_bookings' => Booking::where('status', 'pending')->count(),
         'confirmed_bookings' => Booking::where('status', 'confirmed')->count(),
-        'canceled_bookings' => Booking::where('status', 'canceled')->count(),
+        'canceled_bookings' => Booking::where('status', 'cancelled')->count(),
         'rejected_bookings' => Booking::where('status', 'rejected')->count(),
    ];
         return view('dashboard',compact('counts'));
@@ -31,20 +31,18 @@ class DashboardController extends Controller
 
 
 
-    public function dash (){
+    public function employeedash (){
 
    $counts = [
 
         'centers' => Center::count(),
         'spaces' => Space::count(),
-        'employees' => Employee::count(),
-        'customers' => Customer::count(),
         'pending_bookings' => Booking::where('status', 'pending')->count(),
         'confirmed_bookings' => Booking::where('status', 'confirmed')->count(),
         'canceled_bookings' => Booking::where('status', 'canceled')->count(),
         'rejected_bookings' => Booking::where('status', 'rejected')->count(),
    ];
-        return view('dash',compact('counts'));
+        return view('employeeDashboard',compact('counts'));
     }
 
 

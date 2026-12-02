@@ -8,42 +8,41 @@ use App\Models\Center;
 
 class CenterService
 {
-    /**
-     * Create a new class instance.
-     */
+
     public function __construct()
     {
         //
     }
     public function index()
     {
-        return Center::all();
+        return Center::paginate(10);
     }
-  public function ActiveCenters()
+    public function ActiveCenters()
     {
-        return Center::where('status', 'active')->get();
+        return Center::with('spaces')->where('status', 'active')->get();
     }
 
     public function store(CenterStoreRequest $request)
     {
         return Center::query()->create($request->validated());
     }
-
-    public function update(int $id, CenterUpdateRequest $request)
+    //
+    public function update(Center $center, CenterUpdateRequest $request)
     {
-        return Center::query()->where('id', $id)->update($request->validated());
+        return $center->update($request->validated());
     }
-
-    public function destroy(int $id)
+    //
+    public function destroy(Center $center)
     {
-        Center::find($id)->delete();
+        $center->delete();
     }
-    public function show(int $id)
+    //
+    public function show(Center $center)
     {
-        return Center::query()->where('id', $id)->with('spaces')->first();
+        return $center->load('spaces');
     }
-    public function find(int $id)
-    {
-        return Center::find($id);
-    }
+    // public function find(Center $id)
+    // {
+    //     return Center::find($id);
+    // }
 }

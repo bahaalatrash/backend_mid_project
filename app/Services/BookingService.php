@@ -6,6 +6,7 @@ use App\Http\Requests\BookingStoreRequest;
 use App\Http\Requests\BookingUpdateStatusRequest;
 use App\Models\Booking;
 use App\Models\Center;
+use App\Models\Customer;
 use App\Models\Space;
 use Carbon\Carbon;
 use Laravel\Mcp\Request;
@@ -19,7 +20,7 @@ class BookingService
 
     public function index()
     {
-        return Booking::query()->with('customer')->get();
+        return Booking::query()->with('customer')->latest()->paginate(10);
     }
 
 
@@ -29,7 +30,7 @@ class BookingService
 
 
         return  Booking::query()->create([
-            "customer_id" => $request->customer_id,
+            "customer_id" => auth()->user()->customer->id,
             "space_id" => $request->space_id,
             "booking_date" => $request->booking_date,
             "start_time" => $request->start_time,
@@ -44,20 +45,23 @@ class BookingService
 
 
 
-    public function customerBookings(int $customerId)
+    public function customerBookings()
     {
-        return Booking::where('customer_id', $customerId)->get();
+        return  auth()->user()->customer->spaces;
+
+        // return Booking::where('customer_id', auth()->user()->customer->id)->with('space:id,name')->get();
     }
 
-    public function show(int $id)
+    public function show(Booking $booking)
     {
-        return Booking::query()->where('id', $id)->with('customer', 'space')->first();
+      //  return Booking::query()->where('id', $id)->with('customer', 'space')->first();
+      return $booking->load(['customer','space']);
     }
 
-    public function destroy(int $id)
-    {
-        Booking::find($id)->delete();
-    }
+    // public function destroy(int $id)
+    // {
+    //     Booking::find($id)->delete();
+    // }
 
 
 
@@ -75,20 +79,19 @@ class BookingService
     // }
 
 
-  public function updateStatus( $booking, $request)
+    public function updateStatus($booking, $request)
     {
 
         $booking->update(
             ['status' => $request->status]
         );
-
     }
 
 
 
     public function filterByStatus(string $status)
     {
-        return Booking::query()->where('status', $status)->get();
+        return Booking::query()->where('status', $status)->paginate(10);
     }
 
 

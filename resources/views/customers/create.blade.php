@@ -1,68 +1,35 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Customers') }}
-        </h2>
-    </x-slot>
+    <x-slot name="header">{{ __('Create Customer') }}</x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6 text-gray-900">
-
-
-
-                <form class="mb-3" action="{{ route('customers.store') }}" method="POST">
-                    @csrf
-
-                    <label class="form-label fw-semibold" for="name">Name :</label>
-                    <input class="form-control" type="text" name="name" id="name">
-                    @error('name')
-                        <div style="color: red;">{{ $message }}</div>
-                    @enderror
-
-
-                    <label class="form-label fw-semibold" for="email">Email :</label>
-                    <input class="form-control" type="text" name="email" id="email">
-                    @error('email')
-                        <div style="color: red;">{{ $message }}</div>
-                    @enderror
-                    <label class="form-label fw-semibold" for="password">Password :</label>
-                    <input class="form-control" type="password" name="password" id="password">
-                    @error('password')
-                        <div style="color: red;">{{ $message }}</div>
-                    @enderror
-                    <label class="form-label fw-semibold" for="phone_number">Phone Number :</label>
-                    <input class="form-control" type="text" name="phone_number" id="phone_number">
-                    @error('phone_number')
-                        <div style="color: red;">{{ $message }}</div>
-                    @enderror
-                    <label class="form-label fw-semibold" for="address">Address :</label>
-                    <input class="form-control" type="text" name="address" id="address">
-                    @error('address')
-                        <div style="color: red;">{{ $message }}</div>
-                    @enderror
-                    <label class="form-label fw-semibold" for="gender">Gender :</label>
-                    <input class="form-control" type="text" name="gender" id="gender">
-                    @error('gender')
-                        <div style="color: red;">{{ $message }}</div>
-                    @enderror
-                    <label class="form-label fw-semibold" for="birth_date">Birth Date :</label>
-                    <input class="form-control" type="date" name="birth_date" id="birth_date">
-                    @error('birth_date')
-                        <div style="color: red;">{{ $message }}</div>
-                    @enderror
-
-
-
-                    <button class="btn btn-primary" type="submit">create</button>
-                </form>
-
-
-
+    <div class="bk-card bk-narrow">
+        <div class="bk-card-header">
+            <div>
+                <h2 class="bk-card-title">{{ __('Customer Information') }}</h2>
+                <p class="bk-card-sub">{{ __('Fill in the details below to add a new customer.') }}</p>
             </div>
         </div>
+
+        <form action="{{ route('customers.store') }}" method="POST">
+            @csrf
+
+            <div class="bk-card-body">
+                <div class="row g-3">
+                    <x-form-input name="name" label="Name" />
+                    <x-form-input name="email" label="Email" />
+                    <x-form-input name="password" label="Password" type="password" />
+                    <x-form-input name="phone_number" label="Phone Number" />
+                    <x-form-input name="address" label="Address" col="col-12" />
+                    <x-form-input name="gender" label="Gender" />
+                    <x-form-input name="birth_date" label="Birth Date" type="date" />
+                </div>
+            </div>
+
+            <div class="bk-form-actions">
+                @if (Route::has('customers.index'))
+                    <a href="{{ route('customers.index') }}" class="btn btn-secondary">Cancel</a>
+                @endif
+                <button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle"></i> Create</button>
+            </div>
+        </form>
     </div>
-
-
-
 </x-app-layout>

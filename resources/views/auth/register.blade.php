@@ -1,73 +1,65 @@
 <x-guest-layout>
-    <form class="mb-3" method="POST" action="{{ route('register') }}">
+    <h1 class="bk-auth-title">{{ __('Create an account') }}</h1>
+    <p class="bk-auth-sub">{{ __('Fill in your details to get started.') }}</p>
+
+    <form method="POST" action="{{ route('register') }}" class="vstack gap-3">
         @csrf
 
         <!-- Name -->
         <div>
             <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+            <x-text-input id="name" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
             <x-input-error :messages="$errors->get('name')" class="mt-2" />
         </div>
 
         <!-- Email Address -->
-        <div class="mt-4">
+        <div>
             <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+            <x-text-input id="email" type="email" name="email" :value="old('email')" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
-     <!-- User Number -->
-        <div class="mt-4">
+        <!-- User Number -->
+        <div>
             <x-input-label for="phone_number" :value="__('User Number')" />
-            <x-text-input id="phone_number" class="block mt-1 w-full" type="text" name="phone_number" :value="old('phone_number')" required autocomplete="username" />
+            <x-text-input id="phone_number" type="text" name="phone_number" :value="old('phone_number')" required autocomplete="tel" />
             <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
         </div>
- <!-- User Address -->
-        <div class="mt-4">
+
+        <!-- User Address -->
+        <div>
             <x-input-label for="address" :value="__('User Address')" />
-            <x-text-input id="address" class="block mt-1 w-full" type="text" name="address" :value="old('address')" required autocomplete="username" />
+            <x-text-input id="address" type="text" name="address" :value="old('address')" required autocomplete="street-address" />
             <x-input-error :messages="$errors->get('address')" class="mt-2" />
         </div>
 
-         <!-- Job Title -->
-        <div class="mt-4">
+        <!-- Job Title -->
+        <div>
             <x-input-label for="job_title" :value="__('Job Title')" />
-            <x-text-input id="job_title" class="block mt-1 w-full" type="text" name="job_title" :value="old('job_title')" required autocomplete="username" />
+            <x-text-input id="job_title" type="text" name="job_title" :value="old('job_title')" required autocomplete="organization-title" />
             <x-input-error :messages="$errors->get('job_title')" class="mt-2" />
         </div>
 
-
         <!-- Password -->
-        <div class="mt-4">
+        <div>
             <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
+            <x-text-input id="password" type="password" name="password" required autocomplete="new-password" />
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
         <!-- Confirm Password -->
-        <div class="mt-4">
+        <div>
             <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
+            <x-text-input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" />
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
+        <x-primary-button class="w-100 py-2">
+            {{ __('Register') }}
+        </x-primary-button>
 
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
+        <p class="text-center mb-0 text-secondary">
+            <a class="bk-link" href="{{ route('login') }}">{{ __('Already registered?') }}</a>
+        </p>
     </form>
 </x-guest-layout>

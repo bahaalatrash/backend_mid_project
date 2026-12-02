@@ -31,7 +31,7 @@ class BookingStoreRequest extends FormRequest
     {
 
         return [
-            "customer_id" => ['required', 'integer', 'exists:customers,id'],
+            // "customer_id" => ['required', 'integer', 'exists:customers,id'],
             "space_id" => [
                 'required',
                 'integer',
@@ -74,7 +74,7 @@ class BookingStoreRequest extends FormRequest
 
 
 
-    protected function hasBookingOverlap():bool
+    protected function hasBookingOverlap(): bool
     {
 
         $spaceId = $this->input('space_id');
@@ -82,12 +82,11 @@ class BookingStoreRequest extends FormRequest
         $startTime = $this->input('start_time');
         $endTime = $this->input('end_time');
 
-        return Booking::where('space_id',$spaceId)
-        ->where('booking_date',$bookingDate)
-        ->where('start_time','<',$endTime)
-        ->where('end_time','>',$startTime)
-        ->exists();
-
-
+        return Booking::where('space_id', $spaceId)
+            ->where('booking_date', $bookingDate)
+            ->whereNotIn('status', ['cancelled', 'rejected'])
+            ->where('start_time', '<', $endTime)
+            ->where('end_time', '>', $startTime)
+            ->exists();
     }
 }

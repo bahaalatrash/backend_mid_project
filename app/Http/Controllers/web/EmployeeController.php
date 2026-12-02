@@ -5,6 +5,7 @@ namespace App\Http\Controllers\web;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\EmployeeStoreRequest;
 use App\Http\Requests\EmployeeUpdateRequest;
+use App\Models\Employee;
 use App\Services\EmployeeService;
 
 class EmployeeController extends Controller
@@ -21,23 +22,22 @@ class EmployeeController extends Controller
         $employees = $this->employeeService->index();
         return view('employees.index', compact('employees'));
     }
-    public function destroy(int $id)
+    public function destroy(Employee $employee)
     {
-        $this->employeeService->destroy($id);
+        $this->employeeService->destroy($employee);
         return redirect()->route('employees.index');
     }
-    public function edit(int $id)
+    public function edit(Employee $employee)
     {
-        $employee = $this->employeeService->find($id);
         return view('employees.edit', compact('employee'));
     }
 
 
 
-    public function update(int $id, EmployeeUpdateRequest $request)
+    public function update(Employee $employee, EmployeeUpdateRequest $request)
     {
-        $this->employeeService->update($id, $request);
-        return redirect()->route('employees.index');
+        $this->employeeService->update($employee, $request);
+        return redirect()->route('users.index');
     }
 
 
@@ -48,7 +48,13 @@ class EmployeeController extends Controller
 
     public function store(EmployeeStoreRequest $request)
     {
-        $this->employeeService->store($request);
-        return redirect()->route('employees.index');
+
+
+        $error = $this->employeeService->store($request);
+        if (isset($error)) {
+            return redirect()->route('users.index')->withErrors('error', $error->getMessage());
+        }
+
+        return redirect()->route('users.index');
     }
 }

@@ -17,37 +17,35 @@ class CustomerService
         //
     }
 
-     public function index()
+    public function index()
     {
         return Customer::query()->with('user')->get();
     }
 
-    public function update(int $id, CustomerUpdateRequest $request)
+    public function update(Customer $customer, CustomerUpdateRequest $request)
     {
-        Customer::find($id)->user->update($request->only('name', 'email','phone_number','address'));
+        $customer->user->update($request->only('name', 'email', 'phone_number', 'address'));
+        $customer->update($request->only('gender', 'birth_date'));
     }
 
-    public function find(int $id)
-    {
-        return Customer::find($id);
-    }
-    public function destroy(int $id)
-    {
-        Customer::find($id)->delete();
-    }
+    // public function find(int $id)
+    // {
+    //     return Customer::find($id);
+    // }
 
-
-   public function store (CustomerStoreRequest $request)
-    {
-        $user = User::query()->create($request->only('name', 'email', 'password', 'phone_number', 'address'));
-        Customer::create([
-            'user_id' => $user->id,
-            'birth_date' => $request->birth_date,
-            'gender' => $request->gender,
-        ]);
+    public function destroy($customer)
+    {   User::where('id',$customer->user_id)->delete();
+        //$customer->delete();
     }
 
-   }
 
-
-
+    // public function store(CustomerStoreRequest $request)
+    // {
+    //     $user = User::query()->create($request->only('name', 'email', 'password', 'phone_number', 'address'));
+    //     Customer::create([
+    //         'user_id' => $user->id,
+    //         'birth_date' => $request->birth_date,
+    //         'gender' => $request->gender,
+    //     ]);
+    // }
+}

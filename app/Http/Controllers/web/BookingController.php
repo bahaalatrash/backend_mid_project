@@ -22,9 +22,9 @@ class BookingController extends Controller
     }
 
 
-    public function show(int $id)
+    public function show(Booking  $booking)
     {
-        $booking = $this->bookingService->show($id);
+        $booking = $this->bookingService->show($booking);
         return view('bookings.show', compact('booking'));
     }
 

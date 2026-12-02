@@ -5,6 +5,7 @@ namespace App\Http\Controllers\web;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CustomerStoreRequest;
 use App\Http\Requests\CustomerUpdateRequest;
+use App\Models\Customer;
 use App\Services\CustomerService;
 use Illuminate\Http\Request;
 
@@ -20,36 +21,26 @@ class CustomerController extends Controller
         $customers = $this->customer_service->index();
         return view('customers.index', compact('customers'));
     }
-    public function destroy(int $id)
+
+    public function destroy(Customer $customer)
     {
-        $this->customer_service->destroy($id);
+        $this->customer_service->destroy($customer);
         return redirect()->route('customers.index');
     }
-    public function edit(int $id)
+
+    public function edit(Customer $customer)
     {
-        $customer = $this->customer_service->find($id);
         return view('customers.edit', compact('customer'));
-    }
+    }   
 
 
 
 
-    public function update(int $id, CustomerUpdateRequest $request)
+    public function update(Customer $customer, CustomerUpdateRequest $request)
     {
-        $this->customer_service->update($id, $request);
-        return redirect()->route('customers.index');
+        $this->customer_service->update($customer, $request);
+        return redirect()->route('users.index');
     }
 
 
-
-    public function create()
-    {
-        return view('customers.create');
-    }
-
-    public function store(CustomerStoreRequest $request)
-    {
-        $this->customer_service->store($request);
-        return redirect()->route('customers.index');
-    }
 }
